@@ -38,6 +38,14 @@ $env:OPENAI_API_KEY="your-api-key-here"              # Windows PowerShell
 python main.py
 ```
 
+When the story is finished, the app can save it to a `.txt` file. Press Enter at the save prompt to use the default path in `stories/`, which is ignored by Git.
+
+## Recent Improvements
+
+- Agent status and error events now use Python's `logging` module instead of only ad hoc `print` statements.
+- Finished stories can be saved to disk from the interactive flow.
+- `Ctrl+C` exits cleanly during editing or save prompts instead of showing a traceback.
+
 ## System Architecture
 
 The system employs a multi-agent workflow with an iterative self-reflection loop to ensure high-quality outputs, followed by a human-in-the-loop phase.
@@ -66,4 +74,3 @@ The system employs a multi-agent workflow with an iterative self-reflection loop
 ├── README.md            # This file
 └── .gitignore           # Git ignore rules
 ```
-
